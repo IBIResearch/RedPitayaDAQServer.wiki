@@ -1,1 +1,1 @@
-Welcome to the RedPitayaDAQServer wiki!
+Copy new bitfile to Red Pitaya: scp ./system_wrapper.bin root@<IP>:/root/RedPitayaDAQServer/bitfiles/<master,slave>.bin
