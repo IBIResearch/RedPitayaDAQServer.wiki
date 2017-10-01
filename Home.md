@@ -26,13 +26,17 @@ Since a certain amount of RAM has to be untouched by the operating system, a spe
 
 * [http://pavel-demin.github.io/red-pitaya-notes/alpine/](http://pavel-demin.github.io/red-pitaya-notes/alpine/)
 
+Connect the master Red Pitaya with the first slave via a SATA cable. Then connect the first slave with the second slave and so on. In order to send a mutual trigger signal for starting the acquisition and the signal generation, you also have to connect the master's DIO5_P pin (see [link](http://redpitaya.readthedocs.io/en/latest/developerGuide/125-14/extent.html)) with the DIO0_P pin of all devices including the master.
+
 The Bitfiles for programming the FPGAs of the different Red Pitayas are in the repository, so you just have to SSH into the units and do
 
 `git clone https://github.com/tknopp/RedPitayaDAQServer.git`
 
-in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make library` followed by `make server`. Then you're good to go and can start the server by hand with `./build/server/daq_server`.
+in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make`. Then you're good to go and can start the server by hand with `./build/server/daq_server`.
 
 # Using the server
+
+
 
 # Setting up the server as a service
 
