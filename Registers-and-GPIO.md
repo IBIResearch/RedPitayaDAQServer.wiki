@@ -4,4 +4,20 @@ The communication between the FPGA and the processor is performed by using speci
 
 ## DAC configuration
 
-The memory address `0x40000000` is used to set frequency, amplitude and phase of the four tone sine generators available on each of the two fast DACs. The rightmost bits are used for the 13 bit unsigned amplitude values which are arranged in 16 bit blocks with the three leading bits set to zero. The 256 bits in the middle are used for the frequency. Each frequency occupies 32 bit. The leftmost 256 bits are used for the phase information. Frequency and phase can be calculated by using the formulas in the [DDS Compiler documentation](https://www.xilinx.com/support/documentation/ip_documentation/dds_compiler/v6_0/pg141-dds-compiler.pdf). See the section for the configuration register on how to change the mode between standard and rasterized.
+The memory address `0x40000000` is used to set frequency, amplitude and phase of the four tone sine generators available on each of the two fast DACs. The rightmost bits are used for the 13 bit unsigned amplitude values which are arranged in 16 bit blocks with the three leading bits set to zero. The 256 bits in the middle are used for the frequency. Each frequency occupies 32 bit. The leftmost 256 bits are used for the phase information. Frequency and phase can be calculated by using the formulas in the [DDS Compiler documentation](https://www.xilinx.com/support/documentation/ip_documentation/dds_compiler/v6_0/pg141-dds-compiler.pdf). The organization is in all cases from left to right DAC channel 2 tone 4 to tone 1 and then channel 1 tone 4 to 1 (channel 1 tone 1 has the LSB). See the section for the configuration register on how to change the mode between standard and rasterized.
+
+## ADC status
+
+The memory address `0x40001000` contains the write pointer of the ADC. The data from the ADCs is 16 bit wide and is interleaved as `[channel 2|channel 1]` resulting in 32 bit at 125MHz divided by the decimation factor. Since the bus used for the communication with the RAM is 64 bits wide, two 32bit blocks are sent together. Therefore, the pointer increases every two samples.
+
+## PDM configuration
+
+The memory address `0x40002000` is used to set the 11 bit slow DAC values arranged in 16 bit blocks. They are sorted as `[channel 4|channel 3|channel 2|channel 1]`.
+
+## PDM status
+
+Since the processor needs some feedback whether the values given in the configuration have been used yet, the status register at memory address `0x40003000` contains the currently written DAC data. If the contents of `0x40002000` equal the contents of `0x40003000`, a new value can be written.
+
+## Reset status
+
+The memory address `0x40005000` contains
