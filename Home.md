@@ -73,3 +73,7 @@ Since using git with Vivado can be annoying here are some hints how you can make
 * If you only changed some stuff in the blockdesign, you just have to export the blockdesign to `./src/fpga/bd` by using 'File -> Export -> Export Block Design' in Vivado.
 * Changes to the project settings have to be exported by using 'File -> Write Project Tcl...'. The build process for this repository requires some changes to the project's .tcl-files, so please use your favourite diff tool in order to adapt `./src/fpga/build.tcl` and not lose the ability to recreate your changed project.
 * For your own IP cores, just create a new directory in `./src/fpga/cores` and copy and adapt the `core_config.tcl` of another core. Afterwards re-run `make_cores.tcl`.
+
+# Acknowledgements
+
+For this project, we asked several people from the Red Pitaya community for help. It all started with a [blog post](https://www.koheron.com/blog/2016/11/29/red-pitaya-cluster) of Koheron on synchronizing multiple Red Pitayas. We extended their solution in order to also synchronize the ADCs and a discussion in their comment section was really helpful for that. We also used their implementation of PDM for the slow DACs (see [link](https://www.koheron.com/blog/2016/09/27/pulse-density-modulation)). Another big source of information was the work of Pavel Demin. The whole part of [continuously reading the ADCs](https://github.com/pavel-demin/red-pitaya-notes/tree/master/projects/adc_test) and sending the data via network was a great starting point for our own server.
