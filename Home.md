@@ -66,7 +66,7 @@ After creating the respective bitfile you need to copy it to your Red Pitayas. Y
 
 for this. Set your IP and master/slave accordingly.
 
-Since using git with Vivado here are some hints how you can make your changes ready for git:
+Since using git with Vivado can be annoying here are some hints how you can make your changes ready for git:
 
 * If you only changed some stuff in the blockdesign, you just have to export the blockdesign to `./src/fpga/bd` by using 'File -> Export -> Export Block Design' in Vivado.
 * Changes to the project settings have to be exported by using 'File -> Write Project Tcl...'. The build process for this repository requires some changes to the project's .tcl-files, so please use your favourite diff tool in order to adapt `./src/fpga/build.tcl` and not lose the ability to recreate your changed project.
