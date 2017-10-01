@@ -58,6 +58,8 @@ Then do a `cd ./src/fpga` followed by
 
 Afterwards you can start Vivado and open the recreated project in `./build/fpga/firmware/RedPitayaDAQServer.xpr`. Apply the changes you need and then create the bitfile by using 'Flow -> Generate Bitstream'. This runs the synthesis and implementation steps and output the Bitfile to `./build/fpga/firmware/RedPitayaDAQServer.runs/impl_1/system_wrapper.bin`. Please note, that you have to create both the master and the slave image. This can be done by simply changing the value of _xlconstant_masterslave_. A '1' denotes the use of the internal ADC clock and is used for the master. A '0' selects the clock distributed via the daisy chain connectors and is therefore used for the slaves.
 
+![Clock selection in the blockdesign](https://raw.githubusercontent.com/tknopp/RedPitayaDAQServer/master/docs/clock_selection.jpg)
+
 After creating the respective bitfile you need to copy it to your Red Pitayas. You can use 
 
 `scp ./build/fpga/firmware/RedPitayaDAQServer.runs/impl_1/system_wrapper.bin root@<IP>:/root/RedPitayaDAQServer/bitfiles/<master,slave>.bin`
