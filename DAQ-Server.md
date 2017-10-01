@@ -1,5 +1,3 @@
-# DAQ Server
-
 The purpose of the DAQ server is to allow controlling the Red Pitaya from a client computer. It is similar to the `scpi server` but its functionality is tailored for a specific application. If your needs are a little different, it should be straight forward to adapt the server code.
 
 ## Application
