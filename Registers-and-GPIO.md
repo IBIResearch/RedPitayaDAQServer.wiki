@@ -20,4 +20,8 @@ Since the processor needs some feedback whether the values given in the configur
 
 ## Reset status
 
-The memory address `0x40005000` contains
+The memory address `0x40005000` contains the status of various resets. Please refer to the [reset menager module](https://github.com/tknopp/RedPitayaDAQServer/blob/master/src/fpga/hdl/reset_manager.v) for further information, since this is mainly FPGA internals.
+
+## Configuration
+
+The configuration is at address `0x40004000`. The 16 highest bits are used for the decimation factor (8-8192) and the lower ones for setting the different modes.
