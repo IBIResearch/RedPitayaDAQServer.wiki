@@ -42,7 +42,7 @@ in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `m
 
 # Setting up the server as a service
 
-# Building the Bitfiles yourself
+# Building the bitfiles yourself
 
 If you want to make changes to the FPGA design, you need to install Vivado. For this, we would like to point at the work of Pavel Demin again:
 
