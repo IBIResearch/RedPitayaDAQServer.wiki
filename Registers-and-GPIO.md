@@ -28,4 +28,11 @@ The configuration is at address `0x40004000`. The 16 highest bits are used for t
 
 # GPIO
 
+Please refer to the [documentation](http://redpitaya.readthedocs.io/en/latest/developerGuide/125-14/extent.html) for the location of the pins. The following pins are used:
 
+* DIO0_P for the ADC and DAC trigger. Connect it with the master's DIO5_P to distribute the trigger signal to all RPs including the master. As long as the input is high, the DACs and ADCs are running.
+* DIO1_P is the input for the watchdog (see configuration register section for further details)
+* DIO2_P is used to acknowledge a received watchdog signal.
+* DIO3_P can be set to high, to stop all DACs instantly.
+* DIO4_P outputs a high for 10 ms after a 100ms pause on low to provide an alive signal.
+* DIO5_P can be set to high via the configuraton register to provide the mutual trigger signal. 
