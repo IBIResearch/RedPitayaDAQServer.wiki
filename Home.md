@@ -34,7 +34,7 @@ The Bitfiles for programming the FPGAs of the different Red Pitayas are in the r
 
 `git clone https://github.com/tknopp/RedPitayaDAQServer.git`
 
-in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make`. Currently some scripts use an absolute patch and therefore expect the repository to be cloned in that directory.
+in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make`. Currently some scripts use an absolute path and therefore expect the repository to be cloned in that directory.
 
 # Starting the server
 
