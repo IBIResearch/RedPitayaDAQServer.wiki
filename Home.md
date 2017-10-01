@@ -64,7 +64,7 @@ After creating the respective bitfile you need to copy it to your Red Pitayas. Y
 
 `scp ./build/fpga/firmware/RedPitayaDAQServer.runs/impl_1/system_wrapper.bin root@<IP>:/root/RedPitayaDAQServer/bitfiles/<master,slave>.bin`
 
-for this.
+for this. Set your IP and master/slave accordingly.
 
 Since using git with Vivado here are some hints how you can make your changes ready for git:
 
