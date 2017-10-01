@@ -1,6 +1,6 @@
 # Introduction
 
-This project provides a basis for using the Red Pitaya (or now STEMlab 125-14) for data acquisition. This alone is nothing that can't be achieved with the standard libraries and images. But sometimes, having only two fast ADCs and two fast DACs is not enough. With the FPGA image and the server provided in this project, you can daisy chain multiple units and synchronize them to use the same clock. This allows for using all DACs and ADCs together without having to worry about phase shifts due to small clock speed differences. Depending on your networking hardware you can continuously acquire the signals of the fast ADCs at a decimation of up to 8.
+This project provides a basis for using the Red Pitaya (or now STEMlab 125-14) for data acquisition. This alone is nothing that can't be achieved with the standard libraries and images. But sometimes, having only two fast ADCs and two fast DACs is not enough. With the FPGA image and the server provided in this project, you can daisy chain multiple units and synchronize them to use the same clock. This allows for using all DACs and ADCs together without having to worry about phase shifts due to small clock speed differences. The general idea of this synchronization is to distribute the clock of a master device to the slave devices via the SATA daisy chain connectors. Depending on your networking hardware you can continuously acquire the signals of the fast ADCs at a decimation of up to 8.
 
 For building your own version you need
 
@@ -22,8 +22,45 @@ The project does not only provide means for synchronization but also
 
 # Getting started
 
+Since a certain amount of RAM has to be untouched by the operating system, a special image for the SD card is needed. For this, we would like to point out the excellent work of Pavel Demin and especially this page:
 
+* [http://pavel-demin.github.io/red-pitaya-notes/alpine/](http://pavel-demin.github.io/red-pitaya-notes/alpine/)
 
+The Bitfiles for programming the FPGAs of the different Red Pitayas are in the repository, so you just have to SSH into the units and do
 
+`git clone https://github.com/tknopp/RedPitayaDAQServer.git`
 
-Copy new bitfile to Red Pitaya: scp ./system_wrapper.bin root@<IP>:/root/RedPitayaDAQServer/bitfiles/<master,slave>.bin
+in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make library` followed by `make server`. Then you're good to go and can start the server by hand with `./build/server/daq_server`.
+
+# Using the server
+
+# Setting up the server as a service
+
+# Building the Bitfiles yourself
+
+If you want to make changes to the FPGA design, you need to install Vivado. For this, we would like to point at the work of Pavel Demin again:
+
+* [http://pavel-demin.github.io/red-pitaya-notes/development-machine/](http://pavel-demin.github.io/red-pitaya-notes/development-machine/)
+
+After following the installation steps, you need to clone the repository into a directory of your choice and then build the IP cores used in the blockdesign by running
+
+`vivado -mode batch -source make_cores.tcl`
+
+in the repositories root directory.
+
+Then do a `cd ./src/fpga` followed by
+
+`vivado -mode batch -source build.tcl`.
+
+Afterwards you can start Vivado and open the recreated project in `./build/fpga/firmware/RedPitayaDAQServer.xpr`. Apply the changes you need and then create the bitfile by using 'Flow -> Generate Bitstream'. This runs the synthesis and implementation steps and output the Bitfile to `./build/fpga/firmware/RedPitayaDAQServer.runs/impl_1/system_wrapper.bin`. Please note, that you have to create both the master and the slave image. This can be done by simply changing the value of _xlconstant_masterslave_. A '1' denotes the use of the internal ADC clock and is used for the master. A '0' selects the clock distributed via the daisy chain connectors and is therefore used for the slaves.
+
+After creating the respective bitfile you need to copy it to your Red Pitayas. You can use 
+
+`scp ./build/fpga/firmware/RedPitayaDAQServer.runs/impl_1/system_wrapper.bin root@<IP>:/root/RedPitayaDAQServer/bitfiles/<master,slave>.bin`
+
+for this.
+
+Since using git with Vivado here are some hints how you can make your changes ready for git:
+
+* If you only changed some stuff in the blockdesign, you just have to export the blockdesign to `./src/fpga/bd` by using 'File -> Export -> Export Block Design' in Vivado.
+* Changes to the project settings have to be exported by using 'File -> Write Project Tcl...'. The build process for this repository requires some changes to the project's .tcl-files, so please use your favourite diff tool in order to adapt `./src/fpga/build.tcl` and not lose the ability to recreate your changed project. 
