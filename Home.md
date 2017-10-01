@@ -34,13 +34,31 @@ The Bitfiles for programming the FPGAs of the different Red Pitayas are in the r
 
 `git clone https://github.com/tknopp/RedPitayaDAQServer.git`
 
-in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make`. Then you're good to go and can start the server by hand with `./build/server/daq_server`.
+in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make`. Currently some scripts use an absolute patch and therefore expect the repository to be cloned in that directory.
 
-# Using the server
+# Starting the server
 
+The daq_server can be started by hand using the commands
 
+```
+export LD_LIBRARY_PATH=/root/RedPitayaDAQServer/build/lib
+/root/RedPitayaDAQServer/build/server/daq_server
+```
 
-# Setting up the server as a service
+# Setting up the server as a systemd service
+
+The daq_server can also be started as a systems service
+
+```
+systemctl start daq_server
+```
+
+To enable it at startup type
+
+```
+systemctl enable daq_server
+```
+The output of the server is written to `/var/log/daq_server.log`
 
 # Building the bitfiles yourself
 
