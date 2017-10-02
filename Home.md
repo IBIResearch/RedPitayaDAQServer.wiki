@@ -1,6 +1,6 @@
 # Introduction
 
-This project provides a basis for using the Red Pitaya (or now STEMlab 125-14) for data acquisition. This alone is nothing that can't be achieved with the standard libraries and images. But sometimes, having only two fast ADCs and two fast DACs is not enough. With the FPGA image and the server provided in this project, you can daisy chain multiple units and synchronize them to use the same clock. This allows for using all DACs and ADCs together without having to worry about phase shifts due to small clock speed differences. The general idea of this synchronization is to distribute the clock of a master device to the slave devices via the SATA daisy chain connectors. Depending on your networking hardware you can continuously acquire the signals of the fast ADCs at a decimation of up to 8.
+This project provides a basis for using the Red Pitaya (or now STEMlab 125-14) for data acquisition. This alone is nothing that can't be achieved with the standard libraries and images. But sometimes, having only two fast ADCs and two fast DACs is not enough. With the FPGA image and the server provided in this project, you can daisy chain multiple units and synchronize them to use the same clock. This allows for using all DACs and ADCs together without having to worry about phase shifts due to small clock speed differences. The general idea of this synchronization is to distribute the clock of a master device to the slave devices via the SATA daisy chain connectors. Depending on your networking hardware you can continuously acquire the signals of the fast ADCs at a decimation of up to 8 (15.625 MSamples/s). The data is written into an 8 MB ring buffer in the memory that can either send over the network (TCP/UDP) or directly written into a hard drive.
 
 For building your own version you need
 
@@ -9,13 +9,14 @@ For building your own version you need
 * some cables for connecting the extension connector ports used for the synchronization signal
 * soldering skills for changing the clock source of the ADCs
 * a gigabit (or more) switch for connecting all the RPs to the network
+* Some C and network programming knowledge.
 
 # Features
 
 The project does not only provide means for synchronization but also
 
 * the ability to generate four tone sine signals on the fast DACs
-* upload of LUTs for the slow DACs
+* upload of LUTs for the slow DACs (currently only CPU based)
 * access to the slow ADCs
 * a watchdog mode for using e.g. an Arduino or Raspberry Pi as a security device for your whole setup
 * an instant stop pin for stopping all DACs in case of a system failure
@@ -36,29 +37,10 @@ The Bitfiles for programming the FPGAs of the different Red Pitayas are in the r
 
 in the root users home directory. Then `cd` into _RedPitayaDAQServer_ and run `make`. Currently some scripts use an absolute path and therefore expect the repository to be cloned in that directory.
 
-# Starting the server
+# DAQ Server
 
-The daq_server can be started by hand using the commands
-
-```
-export LD_LIBRARY_PATH=/root/RedPitayaDAQServer/build/lib
-/root/RedPitayaDAQServer/build/server/daq_server
-```
-
-# Setting up the server as a systemd service
-
-The daq_server can also be started as a systems service
-
-```
-systemctl start daq_server
-```
-
-To enable it at startup type
-
-```
-systemctl enable daq_server
-```
-The output of the server is written to `/var/log/daq_server.log`
+The daq_server is an exemplary server applications tailored for certain needs of the project creator.
+More documentation can be here ...
 
 # Building the bitfiles yourself
 
