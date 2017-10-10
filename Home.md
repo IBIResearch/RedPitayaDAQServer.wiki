@@ -48,15 +48,9 @@ If you want to make changes to the FPGA design, you need to install Vivado. For 
 
 * [http://pavel-demin.github.io/red-pitaya-notes/development-machine/](http://pavel-demin.github.io/red-pitaya-notes/development-machine/)
 
-After following the installation steps, you need to clone the repository into a directory of your choice and then build the IP cores used in the blockdesign by running
+After following the installation steps, you need to clone the repository into a directory of your choice and then regenerate the IP cores  and the project by running
 
-`vivado -mode batch -source make_cores.tcl`
-
-in the repositories root directory.
-
-Then do a `cd ./src/fpga` followed by
-
-`vivado -mode batch -source build.tcl`.
+`./make_fpga_project.sh`.
 
 Afterwards you can start Vivado and open the recreated project in `./build/fpga/firmware/RedPitayaDAQServer.xpr`. Apply the changes you need and then create the bitfile by using 'Flow -> Generate Bitstream'. This runs the synthesis and implementation steps and output the Bitfile to `./build/fpga/firmware/RedPitayaDAQServer.runs/impl_1/system_wrapper.bin`. Please note, that you have to create both the master and the slave image. This can be done by simply changing the value of _xlconstant_masterslave_. A '1' denotes the use of the internal ADC clock and is used for the master. A '0' selects the clock distributed via the daisy chain connectors and is therefore used for the slaves.
 
