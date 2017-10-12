@@ -1,6 +1,6 @@
 # Registers
 
-The communication between the FPGA and the processor is performed by using special RAM adresses. The `rp-daq-lib` provides an abstract access to those RAM blocks. In order to give a deeper understanding of the underlying logic, the different modes and settings are described in the following.
+The communication between the FPGA and the processor is performed by using special RAM adresses. The `rp-daq-lib` provides an abstract access to those RAM blocks. In order to give a deeper understanding of the underlying logic, the different modes and settings are described in the following. The registers can be read and set via the `monitor` tool. Just use `monitor <address>` for reading and `monitor <address> <value>` for writing.
 
 ## DAC configuration
 
