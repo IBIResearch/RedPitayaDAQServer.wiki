@@ -20,11 +20,11 @@ Since the processor needs some feedback whether the values given in the configur
 
 ## Reset status
 
-The memory address `0x40005000` contains the status of various resets. Please refer to the [reset menager module](https://github.com/tknopp/RedPitayaDAQServer/blob/master/src/fpga/hdl/reset_manager.v) for further information, since this is mainly FPGA internals.
+The memory address `0x40005000` contains the status of various resets. Please refer to the [reset manager module](https://github.com/tknopp/RedPitayaDAQServer/blob/master/src/fpga/hdl/reset_manager.v) for further information, since this is mainly FPGA internals.
 
 ## Configuration
 
-The configuration is at address `0x40004000`. The 16 highest bits are used for the decimation factor (8-8192) and the lower ones for setting the different modes. The leftmost bit is used to switch between continuous (low; default) and triggered mode (high). In triggered mode, a pin is used to distribute a mutual start signal for both the fast ADCs and the DACs. The next bit enables a watchdog mode. If the watchdog is active, it waits for a flank on a dedicated pin within 100ms. If no flank is detected, all DACs are disabled.The third bit activates the pin for the master trigger. The fourth on can be used to enable or disable the instant reset pin (default is 'disabled').
+The configuration is at address `0x40004000`. The 16 highest bits are used for the decimation factor (8-8192) and the lower ones for setting the different modes. The rightmost bit of the lower bits is used to switch between continuous (low; default) and triggered mode (high). In triggered mode, a pin is used to distribute a mutual start signal for both the fast ADCs and the DACs. The next bit enables a watchdog mode. If the watchdog is active, it waits for a flank on a dedicated pin within 100ms. If no flank is detected, all DACs are disabled.The third bit activates the pin for the master trigger. The fourth on can be used to enable or disable the instant reset pin (default is 'disabled').
 
 # GPIO
 
