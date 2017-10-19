@@ -31,7 +31,7 @@ Reroute your slave's ADC clock source by resoldering the resistors according to 
 
 Connect the master Red Pitaya with the first slave via a SATA cable. Then connect the first slave with the second slave and so on. In order to send a mutual trigger signal for starting the acquisition and the signal generation, you also have to connect the master's DIO5_P pin (see [link](http://redpitaya.readthedocs.io/en/latest/developerGuide/125-14/extent.html)) with the DIO0_P pin of all devices including the master.
 
-The Bitfiles for programming the FPGAs of the different Red Pitayas are in the repository, so you just have to SSH into the units and do
+The server depends on [scpi-parser](https://github.com/j123b567/scpi-parser) which should be cloned into `/root`. Then run `make` and `make install`. To persist the changes, add `/usr/local/` to the `lbu` includes via `lbu include /usr/local/` and then run `lbu commit -d`. The latter has to be run for every change you want to persist on the SD card. The Bitfiles for programming the FPGAs of the different Red Pitayas are in the repository, so you just have to SSH into the units and do
 
 `git clone https://github.com/tknopp/RedPitayaDAQServer.git`
 
