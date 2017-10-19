@@ -24,7 +24,9 @@ The memory address `0x40005000` contains the status of various resets. Please re
 
 ## Configuration
 
-The configuration is at address `0x40004000` and has 32 bits in total. The 16 highest bits are used for the decimation factor (8-8192) and the lower ones for setting the different modes. The rightmost bit of the lower bits is used to switch between continuous (low; default) and triggered mode (high). In triggered mode, a pin is used to distribute a mutual start signal for both the fast ADCs and the DACs. The next bit enables a watchdog mode. If the watchdog is active, it waits for a flank on a dedicated pin within 100ms. If no flank is detected, all DACs are disabled.The third bit activates the pin for the master trigger. The fourth on can be used to enable or disable the instant reset pin (default is 'disabled').
+The configuration is at address `0x40004000` and has 32 bits in total. The 16 highest bits are used for the decimation factor (8-8192) and the lower ones for setting the different modes. The rightmost bit of the lower bits is used to switch between continuous (low; default) and triggered mode (high). The next bit enables a watchdog mode. If the watchdog is active, it waits for a flank on a dedicated pin within 100ms. If no flank is detected, all DACs are disabled. In triggered mode, a pin is used to distribute a mutual start signal for both the fast ADCs and the DACs. The third bit activates the pin for the master trigger. The fourth one can be used to enable or disable the instant reset pin (default is 'disabled').
+
+`|decimation (16 bit)|unused (12 bit)|instant reset (1 bit)|master trigger(1 bit)|watchdog (1 bit)|ADC mode (1 bit)|`
 
 # GPIO
 
