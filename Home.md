@@ -33,7 +33,7 @@ Connect the master Red Pitaya with the first slave via a SATA cable. Then connec
 
 In after installation of the Alpine image on an SD card, you should connect to the device via ssh and run
 
-`app add git make gcc`
+`apk add git make gcc`
 
 To persist the changes on the SD card, add `/usr/local/` to the `lbu` includes via `lbu include /usr/local/` and then run `lbu commit -d`. The latter has to be run for every change you want to persist on the SD card. Within the `/root/` folder you should then clone the repository by typing
 
