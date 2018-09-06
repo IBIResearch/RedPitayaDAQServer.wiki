@@ -38,3 +38,4 @@ Please refer to the [documentation](http://redpitaya.readthedocs.io/en/latest/de
 * DIO3_P can be set to high, to stop all DACs instantly.
 * DIO4_P outputs a high for 10 ms after a 100ms pause on low to provide an alive signal.
 * DIO5_P can be set to high via the configuraton register to provide the mutual trigger signal. 
+* DIO7_P, DIO7_N, DIO6_P, DIO6_N can be used as arbitrary outputs set via the server.
