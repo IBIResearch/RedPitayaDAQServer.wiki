@@ -21,4 +21,4 @@ Then cd into RedPitayaDAQServer
 ```
 cd /root/apps/RedPitayaDAQServer
 ```
-and enter `make`. This will compile the library, the server, and some example applications.
+and enter `make`. This will compile the library, the server, and some example applications. After you restart the RedPitaya the DAQ server will automatically run and you can access it via TCP.
